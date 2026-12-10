@@ -15,14 +15,25 @@ print((result))
 d1 = {}
 result1 = []
 # --------solution 2 optimal--------------
-print("solution 2")
-for i, ele in enumerate(num):
-    compliment = target - ele
-    if compliment in d1:
-        result1.append([d1[compliment], i])
-        print(result1)
-    else:
-        d1[ele] = i
-        print(d1)
 
-print(result1[0])
+nums=[1,2,3,5,10]
+seen={}
+matches=[]
+target=7
+
+for index,curr_num in enumerate(nums):
+  compliment=target-curr_num
+  if compliment in seen:
+    matches.append([seen[compliment],index])
+    break;
+  else:
+    seen[curr_num]=index
+  
+print(matches[0])
+print(seen)
+print(matches)
+
+Output:
+matches[0] : [1, 3]
+seen: {1: 0, 2: 1, 3: 2}
+matches: [[1, 3]]
